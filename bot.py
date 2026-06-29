@@ -217,6 +217,11 @@ def home():
 async def main():
     await dp.start_polling(bot)
 
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
 
 if __name__ == "__main__":
+    threading.Thread(target=run_web).start()
+    
     asyncio.run(main())
