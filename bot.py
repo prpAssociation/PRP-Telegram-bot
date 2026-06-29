@@ -5,6 +5,7 @@ import os
 from collections import defaultdict
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import Message, InputMediaPhoto, InputMediaVideo
+from flask import Flask
 
 TOKEN = os.getenv("BOT_TOKEN")
 CHANNEL_LINK = "https://t.me/PRP_Association/4"
@@ -12,6 +13,7 @@ CHANNEL_ID = "@PRP_Association"
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
+app = Flask(__name__)
 
 REPLACEMENTS = [
     "حکومت تروریستی",
@@ -207,6 +209,10 @@ async def handle_single(message: Message):
             parse_mode="HTML"
         )
 
+
+@app.route("/")
+def home():
+    return "bot is alive"
 
 async def main():
     await dp.start_polling(bot)
