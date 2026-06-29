@@ -2,6 +2,7 @@ import asyncio
 import re
 import random
 import os
+import threading
 from collections import defaultdict
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import Message, InputMediaPhoto, InputMediaVideo
