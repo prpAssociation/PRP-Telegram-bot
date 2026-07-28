@@ -29,7 +29,7 @@ def replace_islamic_republic(text: str) -> str:
     if not text:
         return ""
 
-    pattern = r'(?<!«)جمهوری اسلامی(?!»\s(?:حکومت|رژیم|نظام))'
+    pattern = r'(?<!«)جمهوری اسلامی(?!»)'
 
     def repl(match):
         return f"{random.choice(REPLACEMENTS)} «جمهوری اسلامی»"
@@ -40,7 +40,7 @@ def replace_revolutionary_guards(text: str) -> str:
     if not text:
         return ""
 
-    pattern = r'(?<!«)سپاه پاسداران(?!»\s(?:حکومت|رژیم|نظام))'
+    pattern = r'(?<!«)سپاه پاسداران(?!»)'
 
     def repl(match):
         return f"گروه تروریستی «سپاه پاسداران»"
@@ -67,7 +67,7 @@ def clean_text(text: str) -> str:
     for i in range(len(lines)):
         line = lines[i].strip()
 
-        # حذف خط‌های @
+        # حذف آیدی‌ها
         if line.startswith("@"):
             # اگر خط قبلی خالی بود حذفش کن (با نگاه عقب)
             if cleaned and cleaned[-1] == "":
@@ -136,7 +136,7 @@ async def process_media_group(bot, media_group_id, chat_id):
     if not messages:
         return
 
-    first = messages[0]
+    first = next((m for m in messages if m.caption), messages[0])
 
     chat_title = first.forward_from_chat.title if first.forward_from_chat else "کانال"
 
@@ -156,14 +156,10 @@ async def process_media_group(bot, media_group_id, chat_id):
 
 @dp.message(F.media_group_id)
 async def handle_album(message: Message):
-    # فعلاً ساده‌ترین نسخه: فقط اولین آیتم رو هندل می‌کنیم
-    # (بعداً کاملش می‌کنیم با cache)
-
     group_id = message.media_group_id
 
     media_cache[group_id].append(message)
-
-    # اگر قبلاً task ساخته نشده
+    
     if group_id not in media_tasks:
 
         media_tasks[group_id] = asyncio.create_task(
