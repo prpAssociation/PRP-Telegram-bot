@@ -150,7 +150,11 @@ async def process_media_group(bot, media_group_id, chat_id):
     source = f'🔗 منبع: <a href="{message_link}">{chat_title}</a>'
     cta = f'🤝 <b><a href="{CHANNEL_LINK}">به ما بپیوندید.</a></b>'
 
-    caption = (clean_text(first.caption) or "") + "\n\n" + source + "\n\n" + cta
+    text = clean_text(first.caption) or ""
+    text = replace_islamic_republic(text)
+    text = replace_revolutionary_guards(text)
+    
+    caption = (text) + "\n\n" + source + "\n\n" + cta
 
     await send_album(bot, chat_id, messages, caption)
 
